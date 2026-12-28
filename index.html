@@ -41,6 +41,24 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.1c49014e538e27da31066ab4b52be9bf07bf7ed064d24b13db5a951387895081.js" async></script>
+  <script src="flutter_bootstrap.c84e93833141defcd2c0e50bd9d69e87d35dcfb8c69c3cf9847f5b66b5f67eb2.js" async></script>
+  <script>
+    // Browsers may keep an old copy of this page, and with it the old app. When a
+    // newer build is out, reload once into it. Only on opening, never mid-work.
+    (function () {
+      var current = document.querySelector('script[src^="flutter_bootstrap."]').getAttribute('src');
+      if (/[?&]code=/.test(location.search)) return; // on the way back from Google
+      fetch(location.pathname, { cache: 'reload' })
+        .then(function (page) { return page.ok ? page.text() : ''; })
+        .then(function (html) {
+          var live = (html.match(/flutter_bootstrap\.[0-9a-f]{64}\.js/) || [])[0];
+          if (!live || live === current) return;
+          if (sessionStorage.getItem('reloaded_for') === live) return;
+          sessionStorage.setItem('reloaded_for', live);
+          location.reload();
+        })
+        .catch(function () {}); // offline: keep what we have
+    })();
+  </script>
 </body>
 </html>
